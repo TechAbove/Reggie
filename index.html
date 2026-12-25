@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas Reggie ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(circle,#174735,#071b1a,#020b10);
+ color:white;font-family:Georgia,serif;text-align:center;overflow-x:hidden
+}
+.scene{
+ min-height:100vh;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;padding:25px 12px
+}
+h1{
+ color:#ff304b;font-size:clamp(28px,6vw,55px);
+ text-shadow:0 0 15px red,0 0 35px crimson;
+ animation:glow 2s infinite alternate
+}
+h1 small{display:block;font-size:.55em;margin-top:10px}
+@keyframes glow{to{text-shadow:0 0 35px red,0 0 60px #ff2945}}
+
+.tree{position:relative;width:310px;height:390px;filter:drop-shadow(0 0 18px #20b66a)}
+.branch{
+ position:absolute;left:50%;transform:translateX(-50%);
+ clip-path:polygon(50% 0,0 100%,100% 100%);
+ background:linear-gradient(135deg,#0b9a58,#06452e)
+}
+.b1{top:45px;width:160px;height:145px}
+.b2{top:105px;width:235px;height:180px}
+.b3{top:170px;width:310px;height:190px}
+.star{
+ position:absolute;z-index:4;left:50%;top:0;
+ transform:translateX(-50%);font-size:60px;color:gold;
+ text-shadow:0 0 25px gold;animation:glow 1s infinite alternate
+}
+.trunk{position:absolute;bottom:0;left:44%;width:12%;height:35px;background:#75401d}
+.lights{position:absolute;inset:0;z-index:3}
+.lights span{position:absolute;font-size:25px;animation:glow 1.5s infinite alternate}
+
+.envelope{
+ position:relative;z-index:10;width:210px;height:135px;
+ border:0;border-radius:8px;background:#f5c7a9;cursor:pointer;
+ box-shadow:0 0 25px #ff5375;animation:float 3s infinite ease-in-out
+}
+.envelope:before{
+ content:"";position:absolute;inset:0;background:#e9a98d;
+ clip-path:polygon(0 0,50% 57%,100% 0)
+}
+.envelope:after{
+ content:"";position:absolute;inset:0;background:#f8d6bd;
+ clip-path:polygon(0 100%,50% 42%,100% 100%)
+}
+.seal{
+ position:absolute;z-index:2;top:42%;left:50%;
+ transform:translate(-50%,-50%);font-size:40px
+}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+.overlay{
+ position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);
+ display:none;align-items:center;justify-content:center;padding:15px
+}
+.overlay.show{display:flex}
+.letter{
+ position:relative;width:min(100%,650px);max-height:88vh;overflow-y:auto;
+ background:linear-gradient(135deg,#fff9e9,#ffe7c6);color:#58372b;
+ border:5px double #d5a337;border-radius:15px;padding:35px 25px;
+ text-align:left;box-shadow:0 0 35px gold;animation:open .6s ease-out
+}
+@keyframes open{
+ from{opacity:0;transform:scale(.5)}
+ to{opacity:1;transform:scale(1)}
+}
+.letter h2{color:#b51c3c;text-align:center}
+.letter p{font-size:17px;line-height:1.8}
+.flowers{text-align:center;font-size:30px}
+.signature{text-align:right;color:#b51c3c;font-weight:bold;font-style:italic}
+.close{
+ float:right;position:sticky;top:0;background:#b51c3c;color:white;
+ border:0;border-radius:50%;width:38px;height:38px;cursor:pointer
+}
+.falling{
+ position:fixed;top:-40px;pointer-events:none;z-index:5;
+ animation:fall linear forwards
+}
+@keyframes fall{
+ to{transform:translate(var(--drift),110vh) rotate(500deg);opacity:.2}
+}
+@media(max-width:400px){
+ .tree{transform:scale(.85);margin:-25px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+ <div class="tree">
+  <div class="star">★</div>
+  <div class="branch b1"></div>
+  <div class="branch b2"></div>
+  <div class="branch b3"></div>
+  <div class="trunk"></div>
+
+  <div class="lights">
+   <span style="left:45%;top:30%">✨</span>
+   <span style="left:30%;top:55%">🔴</span>
+   <span style="left:65%;top:55%">🟡</span>
+   <span style="left:20%;top:80%">✨</span>
+   <span style="left:50%;top:75%">🌹</span>
+   <span style="left:75%;top:80%">🟡</span>
+  </div>
+ </div>
+
+ <h1>Merry Christmas <small>🌹 REGGIE 🌹</small></h1>
+ <p>💌 Reggie, a special letter awaits you ❤️</p>
+
+ <button class="envelope" id="envelope" aria-label="Open Christmas letter">
+  <span class="seal">❤️</span>
+ </button>
+
+ <p>Tap the heart to open your letter 💕</p>
+</div>
+
+<div class="overlay" id="overlay" role="dialog"
+     aria-modal="true" aria-labelledby="letterTitle">
+ <div class="letter">
+
+  <button class="close" id="close" aria-label="Close letter">✕</button>
+  <div class="flowers">🌻 🌻 🌻 🌻 🌻</div>
+  <h2 id="letterTitle">❤️ Dear Reggie ❤️</h2>
+<p>
+    First and foremost, I thank God that our paths crossed. I consider myself one of the very few fortunate people who have had the privilege of meeting such a beautiful lady, not only in appearance but also in heart. Your kindness, warmth, and care make you truly special, and I feel genuinely blessed to have crossed paths with someone as wonderful as you.
+</p>
+
+<p>
+    I will cherish every moment we have shared, from our beautiful walks together from Jamii Church to CFF Bunyala, to the unforgettable memories we created at the end-of-year celebration party. Every step, every conversation, and every smile has become a precious memory that I will carry in my heart. Those moments may have passed, but the warmth and happiness they brought me will remain in my heart. ❤️
+</p>
+
+<p>
+    Speaking of the end-of-year party, Reggie, you looked so beautiful in red and black. Those colours suited you perfectly. Your smile made your beautiful face shine even brighter. Your eyes were so lovely and bright; I can bet, they glow in the dark. Honestly, you looked nice, and words cannot fully describe how beautiful you were. ❤️
+</p>
+
+<p>
+    This Christmas, I just want you to know that you are a good friend and a very special person. I am also grateful to God for giving me the opportunity to meet you. Reggie, thank you for being there for me, especially during my lowest moments. You are a true definition of the saying, A friend in need is a friend indeed. I genuinely appreciate your kindness, support, and friendship.
+</p>
+
+<p>
+    And about the issue of me blushing you off...mmh!
+</p>
+
+<p>
+    There is a saying that says, If you like a flower, you will pluck it, but if you love a flower, you will water it, watch it grow, and allow it to flourish into the best version of itself.
+</p>
+
+<p>
+    Reggie, I just want you to be happy and become the very best version of yourself. I want to see you grow, flourish, and achieve all the beautiful things life has to offer.
+</p>
+
+<p>
+    Someone wise once told me that if it is from the Lord, at the right time, I the LORD will make it happen. That is Isaiah 60:22. I memorised that verse,upto today because it carries such a beautiful message and means a lot, especially coming from you.
+</p>
+
+<p>
+    So, Reggie, never stop growing, never stop shining, and never doubt how special you are. May this Christmas bring you happiness, peace, and countless reasons to smile.
+</p>
+
+<p>
+    May God continue blessing you, protecting you, and filling your life with happiness, peace, and love.
+</p>
+
+<p>
+    Merry Christmas, Reggie ❤️.
+</p>
+
+  <div class="flowers">🌻 🌻 🌻 🌻 🌻</div>
+  <p class="signature">Yours Faithfully,<br>Michael </p>
+
+ </div>
+</div>
+
+<script>
+const envelope=document.getElementById("envelope");
+const overlay=document.getElementById("overlay");
+const closeBtn=document.getElementById("close");
+
+function openLetter(){
+ overlay.classList.add("show");
+ document.body.style.overflow="hidden";
+ closeBtn.focus();
+}
+function closeLetter(){
+ overlay.classList.remove("show");
+ document.body.style.overflow="";
+ envelope.focus();
+}
+
+envelope.addEventListener("click",openLetter);
+closeBtn.addEventListener("click",closeLetter);
+
+overlay.addEventListener("click",e=>{
+ if(e.target===overlay)closeLetter();
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&overlay.classList.contains("show"))closeLetter();
+});
+
+// Falling roses, sunflowers, snowflakes and hearts
+function createFlower(){
+ const flower=document.createElement("span");
+ const items=["🌹","🌻","🌸","❄","❤️"];
+ flower.className="falling";
+ flower.textContent=items[Math.floor(Math.random()*items.length)];
+ flower.style.left=Math.random()*100+"vw";
+ flower.style.fontSize=(14+Math.random()*16)+"px";
+ flower.style.setProperty("--drift",(Math.random()*120-60)+"px");
+ const duration=6+Math.random()*7;
+ flower.style.animationDuration=duration+"s";
+ document.body.appendChild(flower);
+ setTimeout(()=>flower.remove(),duration*1000+100);
+}
+setInterval(createFlower,450);
+for(let i=0;i<15;i++)setTimeout(createFlower,i*180);
+</script>
+
+</body>
+</html>
